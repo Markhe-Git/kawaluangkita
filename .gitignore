@@ -1,0 +1,23 @@
+# Environment secrets (JANGAN PERNAH di-commit ke GitHub)
+.env
+*.env
+!.env.example
+backend/.env
+scraper/.env
+
+# Node.js
+node_modules/
+backend/node_modules/
+npm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Vercel & IDE
+.vercel/
+.DS_Store
+Thumbs.db

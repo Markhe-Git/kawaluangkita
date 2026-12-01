@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jelajah Belanja — KawalUangKita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..700,0..1,0&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-navy" data-page="jelajah">
+  <!-- Header Institusional -->
+  <header class="site-header">
+    <div class="top-utility-bar">
+      <div class="container top-utility-inner">
+        <div class="utility-info">
+          <span class="material-symbols-outlined icon-sm" aria-hidden="true">tips_and_updates</span>
+          <span>Portal Mode Ringkas: Disajikan dalam Bahasa Warga, data resmi LKPP &amp; Satu Data, tanpa tabel angka rumit.</span>
+        </div>
+        <div class="utility-right">
+          <span class="badge-pill badge-pill--soft">100% Akses Terbuka Tanpa Login</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container nav-bar">
+      <a href="index.html" class="brand" id="brand-home">
+        <div class="brand-icon" aria-hidden="true">
+          <span class="material-symbols-outlined">account_balance</span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">KawalUangKita</span>
+          <span class="brand-subtitle">Pantau APBD Terbuka &amp; Ramah Warga</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi Utama">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="jelajah.html" class="nav-link is-active" aria-current="page">Jelajah Belanja</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="btn btn-icon-pill"
+          id="theme-toggle-btn"
+          title="Ganti Tema (Navy Blue / Mode Publik Bersih)"
+        >
+          <span class="material-symbols-outlined icon-sm" aria-hidden="true">palette</span>
+          <span class="theme-toggle-label" id="theme-toggle-label">Tema Navy</span>
+        </button>
+
+        <div class="region-selector-wrap">
+          <span class="material-symbols-outlined icon-sm region-icon" aria-hidden="true">location_on</span>
+          <label for="region-select" class="sr-only">Pilih Daerah dan Tahun Anggaran</label>
+          <select id="region-select" class="region-select">
+            <option value="jakarta">DKI Jakarta • TA 2025</option>
+            <option value="bandung">Kota Bandung • TA 2025</option>
+            <option value="surabaya">Kota Surabaya • TA 2025</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Strip -->
+    <div class="mobile-nav">
+      <a href="index.html" class="mobile-nav-btn">Beranda</a>
+      <a href="jelajah.html" class="mobile-nav-btn is-active" aria-current="page">Jelajah Belanja</a>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- ===================================================================
+         HALAMAN 2: JELAJAH BELANJA
+         =================================================================== -->
+    <div class="page-view is-active" id="page-jelajah">
+      <section class="section-block section-block--top">
+        <div class="container">
+          <div class="page-intro">
+            <div class="page-intro-badges">
+              <span class="badge-pill badge-pill--soft">
+                <span class="material-symbols-outlined icon-xs" aria-hidden="true">explore</span>
+                Modul Eksplorasi Interaktif Warga
+              </span>
+              <span class="meta-muted">Pembaruan Sinkronisasi LKPP: 2 jam lalu</span>
+            </div>
+
+            <div class="page-intro-row">
+              <div>
+                <h1 class="page-title">Jelajahi Anggaran Tanpa Tabel Pusing</h1>
+                <p class="page-subtitle">
+                  Klik sektor yang ingin Anda ketahui. Kami terjemahkan dokumen teknis pemerintah menjadi bahasa warga sehari-hari lengkap dengan lampu indikator kewajaran harga.
+                </p>
+              </div>
+              <div class="quick-search-box">
+                <label for="jelajah-search" class="field-label-sm">Cari Langsung Item Pengadaan</label>
+                <div class="input-icon-wrap">
+                  <span class="material-symbols-outlined icon-sm" aria-hidden="true">search</span>
+                  <input
+                    type="text"
+                    id="jelajah-search"
+                    class="form-control form-control--icon"
+                    placeholder="Cari: 'Meja Kursi SD', 'Komputer', 'Smart Board'..."
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6 Sector Cards + Katalog 12 Sektor -->
+          <div class="sector-picker-wrap">
+            <div class="sector-picker-head">
+              <span class="section-kicker">Pilih Sektor Pengeluaran Daerah:</span>
+              <span class="meta-accent" id="jelajah-region-badge">Menampilkan Data TA 2025</span>
+            </div>
+            <div class="sector-tabs-grid" id="sector-tabs-grid"></div>
+            <button type="button" class="all-sectors-banner" id="open-all-sectors-jelajah">
+              <div class="all-sectors-left">
+                <div class="all-sectors-icon" aria-hidden="true">
+                  <span class="material-symbols-outlined">category</span>
+                </div>
+                <div>
+                  <div class="all-sectors-title">Lihat Semua Sektor &amp; Urusan Daerah (12 Sektor)</div>
+                  <div class="all-sectors-sub">Telusuri anggaran perumahan, pangan, damkar, tenaga kerja, hingga pariwisata</div>
+                </div>
+              </div>
+              <span class="badge-pill badge-pill--navy-solid">Buka Katalog Sektor</span>
+            </button>
+          </div>
+
+          <!-- Donut Chart: Porsi Kue Belanja APBD -->
+          <div class="panel-card mt-lg">
+            <div class="donut-header">
+              <div>
+                <h2 class="card-title-md">Porsi Kue Belanja APBD</h2>
+                <span class="meta-muted">Distribusi dari Total Anggaran Daerah</span>
+              </div>
+              <span class="material-symbols-outlined icon-navy" aria-hidden="true">pie_chart</span>
+            </div>
+
+            <div class="donut-layout">
+              <div class="donut-svg-wrap">
+                <svg class="donut-svg" viewBox="0 0 160 160" aria-label="Diagram Porsi Anggaran APBD">
+                  <circle cx="80" cy="80" r="62" fill="none" stroke="#eff4ff" stroke-width="22"></circle>
+                  <circle cx="80" cy="80" r="62" fill="none" stroke="#1e3a8a" stroke-width="22" stroke-dasharray="82.2 307.8" stroke-dashoffset="0"></circle>
+                  <circle cx="80" cy="80" r="62" fill="none" stroke="#3b82f6" stroke-width="22" stroke-dasharray="74 316" stroke-dashoffset="-82.2"></circle>
+                  <circle cx="80" cy="80" r="62" fill="none" stroke="#f59e0b" stroke-width="22" stroke-dasharray="56 334" stroke-dashoffset="-156.2"></circle>
+                  <circle cx="80" cy="80" r="62" fill="none" stroke="#8b5cf6" stroke-width="22" stroke-dasharray="46 344" stroke-dashoffset="-212.2"></circle>
+                  <circle cx="80" cy="80" r="62" fill="none" stroke="#f97316" stroke-width="22" stroke-dasharray="40 350" stroke-dashoffset="-258.2"></circle>
+                  <circle cx="80" cy="80" r="62" fill="none" stroke="#94a3b8" stroke-width="22" stroke-dasharray="91.8 298.2" stroke-dashoffset="-298.2"></circle>
+                </svg>
+                <div class="donut-center">
+                  <span class="donut-center-label">Total APBD</span>
+                  <span class="donut-center-val" id="donut-total-val">Rp81,7 T</span>
+                  <span class="donut-center-yr">TA 2025</span>
+                </div>
+              </div>
+
+              <div class="donut-legend">
+                <div class="donut-legend-item"><span class="dot" style="background:#1e3a8a"></span> Pendidikan (21,1%)</div>
+                <div class="donut-legend-item"><span class="dot" style="background:#3b82f6"></span> Infrastruktur (19,0%)</div>
+                <div class="donut-legend-item"><span class="dot" style="background:#f59e0b"></span> Kesehatan (14,4%)</div>
+                <div class="donut-legend-item"><span class="dot" style="background:#8b5cf6"></span> Bansos (11,8%)</div>
+                <div class="donut-legend-item"><span class="dot" style="background:#f97316"></span> Transportasi (10,3%)</div>
+                <div class="donut-legend-item"><span class="dot" style="background:#94a3b8"></span> Lainnya (23,4%)</div>
+              </div>
+            </div>
+
+            <div class="donut-footer">
+              <span class="info-inline">
+                <span class="material-symbols-outlined icon-sm" aria-hidden="true">info</span>
+                Data teragregasi dari Peraturan Daerah APBD &amp; Portal Satu Data.
+              </span>
+              <button type="button" class="link-action" id="download-csv-btn">
+                <span class="material-symbols-outlined icon-sm" aria-hidden="true">download</span>
+                <span>Unduh Rekap Audit (CSV)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Rincian Paket Proyek per Sektor -->
+          <div class="projects-panel mt-lg">
+            <div class="projects-header">
+              <div>
+                <div class="projects-title-row">
+                  <h2 class="card-title-md" id="active-sector-heading">Rincian Paket Proyek Sektor Pendidikan</h2>
+                  <span class="badge-pill badge-pill--soft" id="project-count-badge">0 Proyek Terpantau</span>
+                </div>
+                <p class="meta-muted">Dipindai otomatis melalui pencocokan harga riil Inaproc LKPP &amp; SIRUP Kemenkeu.</p>
+              </div>
+              <div class="traffic-legend">
+                <span class="status-pill status-pill--wajar"><span class="dot-sm dot-wajar"></span> Wajar</span>
+                <span class="status-pill status-pill--dicek"><span class="dot-sm dot-dicek"></span> Perlu Dicek</span>
+                <span class="status-pill status-pill--flag"><span class="dot-sm dot-flag"></span> Indikasi Mark-Up</span>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="table-toolbar">
+                <div class="status-filters" role="group" aria-label="Filter status kewajaran">
+                  <button type="button" class="filter-pill is-active" data-status="all">Semua</button>
+                  <button type="button" class="filter-pill" data-status="flag">Indikasi Mark-Up</button>
+                  <button type="button" class="filter-pill" data-status="dicek">Perlu Dicek</button>
+                  <button type="button" class="filter-pill" data-status="wajar">Wajar</button>
+                </div>
+                <span class="meta-muted" id="table-results-meta"></span>
+              </div>
+
+              <div class="table-scroll">
+                <table class="audit-table">
+                  <thead>
+                    <tr>
+                      <th class="col-no">No</th>
+                      <th>Nama Paket Proyek &amp; Uraian Warga</th>
+                      <th class="col-right">Nilai Kontrak</th>
+                      <th>Rekanan / Pemenang Tender</th>
+                      <th class="col-center">Status &amp; Kewajaran</th>
+                      <th class="col-center">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="projects-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer Institusi -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <!-- Kolom 1: Brand & Deskripsi -->
+      <div>
+        <div class="footer-brand-row">
+          <div class="brand-icon brand-icon--sm">
+            <span class="material-symbols-outlined icon-sm">account_balance</span>
+          </div>
+          <span class="footer-brand-name">KawalUangKita</span>
+        </div>
+        <p class="footer-desc">
+          KawalUangKita adalah inisiatif pengawasan anggaran publik independen berbasis data terbuka pemerintah (LKPP, DJPK Kemenkeu, PPID). Hak warga negara dijamin Pasal 28F UUD 1945 &amp; UU KIP, dengan penyaringan data pribadi sesuai UU PDP.
+        </p>
+      </div>
+
+      <!-- Kolom 2: Akses Data & Dokumen -->
+      <div>
+        <h3 class="footer-heading">Akses Data &amp; Dokumen</h3>
+        <ul class="footer-links">
+          <li><a href="https://data.go.id" target="_blank" rel="noopener">Satu Data Indonesia (data.go.id) -></a></li>
+          <li><a href="https://apbd.kemenkeu.go.id" target="_blank" rel="noopener">Smart APBD -></a></li>
+          <li><a href="https://djpk.kemenkeu.go.id" target="_blank" rel="noopener">DJPK Kemenkeu -></a></li>
+          <li><a href="https://e-katalog.lkpp.go.id" target="_blank" rel="noopener">LKPP &amp; Inaproc / e-Katalog -></a></li>
+          <li><a href="https://ppid.kemenkeu.go.id" target="_blank" rel="noopener">PPID Daerah &amp; Kemenkeu -></a></li>
+          <li><a href="https://jdih.kemenkeu.go.id" target="_blank" rel="noopener">JDIH Regulasi &amp; Perda -></a></li>
+          <li><a href="https://www.bps.go.id" target="_blank" rel="noopener">BPS – Indikator Makro -></a></li>
+        </ul>
+      </div>
+
+      <!-- Kolom 3: Navigasi & Metodologi -->
+      <div>
+        <h3 class="footer-heading">Navigasi &amp; Metodologi</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Ringkasan APBD Daerah</a></li>
+          <li><a href="jelajah.html">Jelajah Belanja per Sektor</a></li>
+          <li><a href="jelajah.html#metodologi">Metodologi Deteksi Harga Wajar</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; 2025 KawalUangKita. Inisiatif Warga Terbuka &amp; Nirlaba.</span>
+      <span>Server Data Aktif: Pembaruan Harian</span>
+    </div>
+  </footer>
+
+  <!-- Modal 1: Seluruh 12 Sektor APBD -->
+  <div class="modal-backdrop" id="all-sectors-modal" role="dialog" aria-modal="true" aria-labelledby="all-sectors-title" hidden>
+    <div class="modal-panel modal-panel--lg">
+      <div class="modal-header modal-header--navy">
+        <div>
+          <span class="badge-pill badge-pill--light">12 Urusan APBD 2025</span>
+          <h3 class="modal-title modal-title--white" id="all-sectors-title">Daftar Seluruh Sektor &amp; Urusan Daerah</h3>
+        </div>
+        <button type="button" class="modal-close modal-close--white" id="close-all-sectors-modal" aria-label="Tutup">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="input-icon-wrap">
+          <span class="material-symbols-outlined icon-sm" aria-hidden="true">search</span>
+          <input type="text" id="modal-sector-search" class="form-control form-control--icon" placeholder="Cari urusan/sektor (misal: Pendidikan, Kesehatan, Lingkungan)..." />
+        </div>
+        <div class="all-sectors-grid mt-md" id="modal-sectors-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Rincian Proyek & Perbandingan Harga Inaproc -->
+  <div class="modal-backdrop" id="project-detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span class="badge-pill badge-pill--soft" id="detail-modal-sector">Sektor</span>
+          <h3 class="modal-title" id="detail-modal-title">Rincian Paket Proyek</h3>
+        </div>
+        <button type="button" class="modal-close" id="close-detail-modal" aria-label="Tutup">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="modal-body" id="detail-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

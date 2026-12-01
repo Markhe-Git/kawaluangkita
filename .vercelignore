@@ -1,0 +1,8 @@
+# Kecualikan folder internal Python & DB agar tidak ikut terpublikasi di CDN statis Vercel
+scraper/
+database/
+.github/
+.venv/
+*.env
+backend/.env
+README_DYNAMIC.md
